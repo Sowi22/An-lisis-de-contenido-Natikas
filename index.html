@@ -111,8 +111,8 @@ nav a:hover,nav a:focus-visible{background:var(--sand)}
 .mt span{color:var(--mute);font-size:15px}
 .tl{margin:8px 0 6px;max-width:760px}
 .bar{position:relative;display:grid;grid-template-columns:5fr 15fr;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.bar div{display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:15px}
-.bar .w{background:var(--wine);color:#fff;white-space:nowrap}
+.bar div{display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:15px;line-height:1.2;overflow:hidden}
+.bar .w{background:var(--wine);color:#fff;justify-content:center;text-align:center}
 .bar .r{background:var(--card);color:var(--mute);font-weight:500}
 .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:18px 0 6px}
@@ -126,7 +126,7 @@ nav a:hover,nav a:focus-visible{background:var(--sand)}
 .ic .fix{background:var(--sand);border-radius:10px;padding:10px 12px}
 footer{background:#3d302e;color:#f6f5f6;font-size:14px}
 @media(max-width:860px){.cover-top,.grid2,.pane{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ph{border-radius:22px;padding:5px}.scr{border-radius:18px;padding:10px 8px}.scr small,.scr .top{display:none}.price{font-size:12px;right:6px}.hang i{height:44px}.box i{height:30px}.ph:nth-child(2){transform:none}.dayc{grid-template-columns:minmax(0,1fr)}.mini{display:none}.row{grid-template-columns:minmax(0,1fr);gap:2px}.pane .num{font-size:52px}}
+@media(max-width:600px){.bar div{font-size:13px;padding:0 8px}.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ph{border-radius:22px;padding:5px}.scr{border-radius:18px;padding:10px 8px}.scr small,.scr .top{display:none}.price{font-size:12px;right:6px}.hang i{height:44px}.box i{height:30px}.ph:nth-child(2){transform:none}.dayc{grid-template-columns:minmax(0,1fr)}.mini{display:none}.row{grid-template-columns:minmax(0,1fr);gap:2px}.pane .num{font-size:52px}}
 @media(prefers-reduced-motion:no-preference){.ph{transition:transform .4s}.ph:hover{transform:translateY(-8px)}.ph:nth-child(2):hover{transform:translateY(-30px)}}
 </style>
 </head>
@@ -194,7 +194,7 @@ footer{background:#3d302e;color:#f6f5f6;font-size:14px}
 <div class="in">
 <h2>La pauta habla distinto a cada público</h2>
 <p class="lead" style="margin-top:12px">Videos de máximo 20 segundos. El precio siempre aparece entre el segundo 1 y el segundo 5 del video. El contenido de humor tipo influencer queda para el orgánico.</p>
-<div class="tl" aria-label="Línea de tiempo de un video de pauta de 20 segundos"><div class="bar"><div class="w">Precio en pantalla</div><div class="r">Prenda, looks y llamado a comprar</div></div><div class="ticks"><span>0 s</span><span>5 s</span><span>10 s</span><span>15 s</span><span>20 s</span></div></div>
+<div class="tl" aria-label="Línea de tiempo de un video de pauta de 20 segundos"><div class="bar"><div class="w">Precio</div><div class="r">Prenda, looks y llamado a comprar</div></div><div class="ticks"><span>0 s</span><span>5 s</span><span>10 s</span><span>15 s</span><span>20 s</span></div><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">Del segundo 1 al 5: el precio en pantalla. Del 5 al 20: la prenda, los looks y el llamado a comprar.</p></div>
 <div class="why"><div class="tip"><h3>Mantiene la atención</h3><p>Ver el precio desde el inicio engancha a quien sí está interesada y la hace quedarse hasta el final.</p></div><div class="tip"><h3>Filtra al público</h3><p>Quien no está interesada en el producto se va temprano, en lugar de comentar solo para preguntar el precio.</p></div><div class="tip"><h3>Mejor público con el tiempo</h3><p>La plataforma aprende de quienes se quedan y lleva los anuncios a personas con más intención de compra.</p></div></div>
 <div class="seg" role="group" aria-label="Público"><button type="button" data-k="det" aria-pressed="true">Detal</button><button type="button" data-k="may" aria-pressed="false">Mayorista</button></div>
 <div class="rows" id="rows"></div>
