@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis de contenido Natikas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-work: una propuesta para la dueña, clara, cálida y elegante
+   IDEA un lookbook de temporada de la propia boutique: portada, capítulos, etiquetas de prenda
+   PICTURE tres celulares con los reels que proponemos (Zona de tips, Detrás de cámaras, Pauta con precio)
+   COLOUR blanco, vino tinto Natikas en campos amplios, arena y café; vino profundo de noche
+   TYPE Bodoni Moda (como el logo) + Jost
+   LAYOUT portada vino a sangre con título y celulares debajo; capítulos en bandas; en móvil todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150c0f);--ink:light-dark(#22161a,#f3e9e4);--mute:light-dark(#6d5c60,#bfaeb0);--wine:light-dark(#6e1a2c,#8c2a3e);--wineD:light-dark(#4d0f1d,#2a0f17);--sand:light-dark(#f1e8de,#241a1c);--sand2:light-dark(#e4d5c5,#33262a);--brown:light-dark(#6b4532,#c9a184);--line:light-dark(#e4d9d2,#3a2b2f);--card:light-dark(#ffffff,#1d1316)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;max-width:62ch;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--sand)}
+.brand{font-family:"Bodoni Moda",serif;font-weight:700;letter-spacing:.06em;margin-right:8px}
+.cover{background:linear-gradient(170deg,var(--wine),var(--wineD));color:#fbf3ef}
+.cover .lead{color:#f0dcd9}
+.cover-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:14px;color:#fbf3ef}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);align-items:end}
+.ph{background:#0f0a0b;border-radius:34px;padding:9px;box-shadow:0 24px 40px -24px rgba(0,0,0,.6);max-width:250px;width:100%;margin:0 auto}
+.ph:nth-child(2){transform:translateY(-22px)}
+.scr{position:relative;aspect-ratio:9/17;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;color:#fff}
+.scr .top{display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+.scr b{font-family:"Bodoni Moda",serif;font-size:clamp(17px,2vw,22px);line-height:1.1;display:block}
+.scr small{font-size:13px;opacity:.9;display:block;margin-top:6px}
+.tag{display:inline-block;background:#fff;color:#22161a;font-weight:600;font-size:13px;border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.s1{background:radial-gradient(circle at 50% 38%,#e9d9c8 0 22%,transparent 23%),linear-gradient(#b8927a,#5b3a2c)}
+.s2{background:repeating-linear-gradient(90deg,#3a2a24 0 14px,#46332b 14px 28px),#3a2a24}
+.s3{background:radial-gradient(ellipse at 50% 45%,#f4ece6 0 26%,transparent 27%),linear-gradient(#a7192f,#5d0d1b)}
+.hang{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:auto 0 10px}
+.hang i{height:70px;border-radius:6px 6px 2px 2px;background:linear-gradient(#e8d6c3,#b99a80)}
+.hang i:nth-child(2){background:linear-gradient(#7d1a2e,#4d0f1d)}
+.hang i:nth-child(3){background:linear-gradient(#f6f0ea,#d8c8ba)}
+.box{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:auto 0 10px}
+.box i{height:46px;background:#c49a72;border-radius:4px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15)}
+.price{position:absolute;right:12px;top:42%;background:#fff;color:#6e1a2c;font-weight:600;border-radius:999px;padding:6px 12px;font-size:15px;white-space:nowrap}
+.cap{text-align:center;font-size:14px;color:#f0dcd9;margin-top:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.ok li{margin-bottom:8px}
+.ok{padding-left:20px;margin:10px 0 0}
+.issues{display:grid;gap:10px;margin-top:10px}
+.iss{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.iss summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 18px;font-weight:600;min-height:44px}
+.iss summary::-webkit-details-marker{display:none}
+.iss summary::after{content:"+";font-size:22px;color:var(--wine);flex:none}
+.iss[open] summary::after{content:"–"}
+.iss div{padding:0 18px 16px;color:var(--mute)}
+.iss div strong{color:var(--ink);font-weight:600}
+.sand{background:var(--sand)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tabs button{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tabs button:focus-visible,.days button:focus-visible,.seg button:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.pane{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.pane .num{font-family:"Bodoni Moda",serif;font-size:72px;line-height:1;color:var(--wine)}
+.pane ul{margin:0;padding-left:20px}
+.pane li{margin-bottom:9px}
+.note{border-left:3px solid var(--wine);padding:6px 0 6px 14px;margin-top:14px;color:var(--ink)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:8px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tip h3{font-size:19px;margin-bottom:6px}
+.tip p{margin:0;color:var(--mute);font-size:15px}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:22px 0 16px}
+.days button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;min-height:92px;cursor:pointer}
+.days button b{display:block;font-family:"Bodoni Moda",serif;font-size:20px}
+.days button span{font-size:13px;color:var(--mute)}
+.days button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.days button[aria-pressed=true] span{color:#f0dcd9}
+.dayc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.mini{width:150px;background:#0f0a0b;border-radius:24px;padding:7px}
+.mini .scr{border-radius:18px;padding:12px 10px}
+.mini .scr b{font-size:16px}
+.dur{display:inline-block;background:var(--sand);border-radius:999px;padding:4px 12px;font-size:14px;margin-right:6px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--card);margin:18px 0}
+.seg button{font:inherit;font-weight:500;border:0;background:none;color:var(--ink);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--wine);color:#fff}
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row span{color:var(--mute)}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--wine);margin-top:3px;flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--mute)}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px}
+.mt div{border-top:3px solid var(--wine);padding-top:10px}
+.mt b{display:block;font-family:"Bodoni Moda",serif;font-size:20px;margin-bottom:4px}
+.mt span{color:var(--mute);font-size:15px}
+.tl{margin:8px 0 6px;max-width:760px}
+.bar{position:relative;display:grid;grid-template-columns:5fr 15fr;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.bar div{display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:15px}
+.bar .w{background:var(--wine);color:#fff;white-space:nowrap}
+.bar .r{background:var(--card);color:var(--mute);font-weight:500}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:18px 0 6px}
+footer{background:var(--wineD);color:#f0dcd9;font-size:14px}
+@media(max-width:860px){.cover-top,.grid2,.pane{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ph{border-radius:22px;padding:5px}.scr{border-radius:18px;padding:10px 8px}.scr small,.scr .top{display:none}.price{font-size:12px;right:6px}.hang i{height:44px}.box i{height:30px}.ph:nth-child(2){transform:none}.dayc{grid-template-columns:minmax(0,1fr)}.mini{display:none}.row{grid-template-columns:minmax(0,1fr);gap:2px}.pane .num{font-size:52px}}
+@media(prefers-reduced-motion:no-preference){.ph{transition:transform .4s}.ph:hover{transform:translateY(-8px)}.ph:nth-child(2):hover{transform:translateY(-30px)}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones"><div class="in"><span class="brand">NATIKAS</span><a href="#diagnostico">Diagnóstico</a><a href="#pilares">Pilares</a><a href="#semana">Semana tipo</a><a href="#pauta">Pauta</a><a href="#anuncios">Anuncios activos</a><a href="#extra">Oportunidades</a><a href="#pasos">Próximos pasos</a><a href="#esencia">Lo que no cambia</a></div></nav>
+
+<header class="band cover">
+<div class="in">
+<div class="cover-top">
+<div>
+<h1>Natikas ya es una gran marca. Ahora el contenido tiene que mostrarlo.</h1>
+</div>
+<div>
+<p class="lead">Propuesta de contenido para Instagram: mostrar el equipo, la producción y el inventario, enseñar a armar un armario cápsula y vender con precio. Todo sin perder la estética que ya funciona.</p>
+<div class="pills"><span class="pill">Atención</span><span class="pill">Humanizar la marca</span><span class="pill">Zona de tips</span><span class="pill">Pauta con precio</span></div>
+</div>
+</div>
+<div class="phones" aria-label="Ejemplos de reels propuestos">
+<div><div class="ph"><div class="scr s1"><div class="top"><span>Reels</span><span>@natikasboutique</span></div><div class="hang"><i></i><i></i><i></i></div><div><span class="tag">Zona de tips</span><b>1 prenda, 3 looks</b><small>Tu armario cápsula empieza aquí</small></div></div></div><p class="cap">Posicionamiento</p></div>
+<div><div class="ph"><div class="scr s2"><div class="top"><span>Reels</span><span>@natikasboutique</span></div><div class="box"><i></i><i></i><i></i><i></i></div><div><span class="tag">Detrás de cámaras</span><b>Llegó la mercancía</b><small>Así la organizamos y despachamos</small></div></div></div><p class="cap">Marca y confianza</p></div>
+<div><div class="ph"><div class="scr s3"><div class="top"><span>Patrocinado</span><span>Comprar</span></div><span class="price">$89.900</span><div><span class="tag">Nueva colección</span><b>Look vino tinto</b><small>Pídelo hoy, envíos a todo el país</small></div></div></div><p class="cap">Pauta (precio de ejemplo)</p></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="diagnostico">
+<div class="in">
+<h2>Hoy la cuenta tiene alcance, pero le falta conversación y confianza</h2>
+<p class="lead" style="margin-top:12px">Unos 153 mil seguidores. En las 12 publicaciones revisadas (22 de noviembre al 2 de diciembre de 2026) hubo de 1 a unos 750 "me gusta" y de 0 a 7 comentarios.</p>
+<div class="grid2" style="margin-top:24px">
+<div class="card"><h3>Lo que funciona y se mantiene</h3>
+<ul class="ok">
+<li>Estética sobria, ordenada y con paleta coherente.</li>
+<li>Historias destacadas bien organizadas: Testimonios, Sale, Mayorista, Envíos.</li>
+<li>Humor tipo influencer que trae muchas visualizaciones.</li>
+<li>Novedades frecuentes y catálogo enlazado en la bio.</li>
+</ul></div>
+<div><h3>Lo que hay que mejorar</h3><p style="color:var(--mute);margin-top:6px">Toca cada punto para ver el detalle.</p>
+<div class="issues" id="issues"></div></div>
+</div>
+</div>
+</section>
+
+<section class="band sand" id="pilares">
+<div class="in">
+<h2>Cuatro pilares, en orden de prioridad</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="pane" role="tabpanel"></div>
+</div>
+</section>
+
+<section class="band" id="semana">
+<div class="in">
+<h2>Una semana tipo en el feed</h2>
+<p class="lead" style="margin-top:12px">Seis publicaciones que combinan los cuatro pilares. En historias, todos los días: novedades con precio, encuestas y respuestas a dudas frecuentes.</p>
+<div class="days" id="days"></div>
+<div class="card dayc" id="day"></div>
+<h3 style="margin-top:32px">Banco de ideas extra</h3>
+<div class="tips" id="bank"></div>
+</div>
+</section>
+
+<section class="band sand" id="pauta">
+<div class="in">
+<h2>La pauta habla distinto a cada público</h2>
+<p class="lead" style="margin-top:12px">Videos de máximo 20 segundos. El precio siempre aparece entre el segundo 1 y el segundo 5 del video. El contenido de humor tipo influencer queda para el orgánico.</p>
+<div class="tl" aria-label="Línea de tiempo de un video de pauta de 20 segundos"><div class="bar"><div class="w">Precio en pantalla</div><div class="r">Prenda, looks y llamado a comprar</div></div><div class="ticks"><span>0 s</span><span>5 s</span><span>10 s</span><span>15 s</span><span>20 s</span></div></div>
+<div class="why"><div class="tip"><h3>Mantiene la atención</h3><p>Ver el precio desde el inicio engancha a quien sí está interesada y la hace quedarse hasta el final.</p></div><div class="tip"><h3>Filtra al público</h3><p>Quien no está interesada en el producto se va temprano, en lugar de comentar solo para preguntar el precio.</p></div><div class="tip"><h3>Mejor público con el tiempo</h3><p>La plataforma aprende de quienes se quedan y lleva los anuncios a personas con más intención de compra.</p></div></div>
+<div class="seg" role="group" aria-label="Público"><button type="button" data-k="det" aria-pressed="true">Detal</button><button type="button" data-k="may" aria-pressed="false">Mayorista</button></div>
+<div class="rows" id="rows"></div>
+</div>
+</section>
+
+<section class="band" id="anuncios">
+<div class="in">
+<h2>Lo que vimos en los anuncios activos</h2>
+<p class="lead" style="margin-top:12px">Revisamos los anuncios de Natikas que estaban activos en Colombia en la biblioteca de anuncios de Meta el 3 de diciembre de 2026. Hay una buena base; estos son los ajustes.</p>
+<div class="grid2" style="margin-top:24px">
+<div class="card"><h3>Lo que ya está bien</h3>
+<ul class="ok">
+<li>Cada prenda tiene nombre propio (Body Zoé, Set Vetunia, Body Dalias): hace sentir la marca como colección.</li>
+<li>La firma "Tu estilo, tu esencia" y titulares como "Un básico, mil outfits".</li>
+<li>La mayoría lleva a WhatsApp, el canal donde se cierra la venta.</li>
+<li>Envíos a toda Colombia y pago contra entrega en Barranquilla y Soledad.</li>
+<li>Un anuncio ya habla de armario cápsula: es la línea a seguir.</li>
+</ul></div>
+<div><h3>Lo que hay que ajustar</h3><p style="color:var(--mute);margin-top:6px">Toca cada punto para ver el detalle.</p>
+<div class="issues" id="ads"></div></div>
+</div>
+</div>
+</section>
+
+<section class="band sand" id="extra">
+<div class="in">
+<h2>Oportunidades que ya existen en la cuenta</h2>
+<p class="lead" style="margin-top:12px">No hay que inventarlas: ya están en la bio, el link y las historias destacadas. Solo falta llevarlas al contenido.</p>
+<div class="tips" id="opps" style="margin-top:18px"></div>
+</div>
+</section>
+
+<section class="band" id="pasos">
+<div class="in grid2">
+<div>
+<h2>Próximos pasos</h2>
+<p style="color:var(--mute);margin-top:10px">Marca cada paso a medida que se cumpla.</p>
+<ul class="check" id="check"></ul>
+</div>
+<div>
+<h2>Cómo sabremos que funciona</h2>
+<p style="color:var(--mute);margin-top:10px">Cada pilar se mide por separado. Revisión a las 4 semanas.</p>
+<div class="mt" id="mt"></div>
+</div>
+</div>
+</section>
+
+<section class="band cover" id="esencia">
+<div class="in">
+<h2 style="max-width:22ch">Natikas no cambia. Se le suma un plus a lo que ya hace bien.</h2>
+<p class="lead" style="margin-top:14px">Esta estrategia no busca transformar la marca al 100%. Lo que funciona se queda; los cambios se agregan poco a poco y se miden antes de dar el siguiente paso.</p>
+<div class="grid2" style="margin-top:28px">
+<div><h3>Se mantiene</h3><ul class="ok" id="keep"></ul></div>
+<div><h3>Se suma, paso a paso</h3><div id="phases"></div></div>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="in">Estrategia de contenido para Natikas Boutique · diciembre de 2026. Los precios en los ejemplos son ilustrativos.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const issues=[
+["Comentarios y mensajes sin responder","Casi todos los comentarios preguntan el precio y quedan sin respuesta.","Se pierden ventas de personas que ya querían comprar."],
+["No se ve la marca que hay detrás","Videos en espejo, en un cuarto; no aparecen el equipo, la producción ni el inventario.","Parece un emprendimiento que revende, no una marca con prendas propias."],
+["Se muestra la prenda, pero no se enseña","Casi nunca se explica cómo usarla ni cómo combinarla.","La promesa de la bio (armario inteligente, moda cápsula) no se ve en el feed."],
+["Humor sin enfoque de marca","El humor trae muchas vistas, pero casi no se conecta con las prendas.","Las vistas no siempre se convierten en compras."],
+["Contenido que no sirve para pauta","Videos largos en formato influencer.","En una campaña parece una influencer pagando publicidad, no una tienda."],
+["Precios ausentes","Textos con link en bio y sin precio.","La clienta tiene que preguntar para poder comprar."],
+["Detal y mayorista mezclados","Un solo tono para dos públicos distintos.","El mensaje no le habla bien a ninguno de los dos."]];
+$('issues').innerHTML=issues.map(i=>`<details class="iss"><summary>${i[0]}</summary><div><p><strong>Qué se ve:</strong> ${i[1]}</p><p style="margin:0"><strong>Efecto:</strong> ${i[2]}</p></div></details>`).join('');
+
+const pil=[
+{n:"Atención",t:"Responder cada pregunta",i:"Es lo más rápido y barato de mejorar: cada pregunta por el precio sin respuesta es una venta perdida. Va primero porque sin esto la pauta pierde efecto.",l:["Una persona del equipo a cargo de comentarios y mensajes, con revisión cada 2 horas en horario comercial.","Responder en público con el precio o un rango y llevar al DM o WhatsApp para tallas y pedido.","Respuestas rápidas para precio, tallas, envíos, horario y mayorista (remitir a @nk_mayorista).","Respuesta automática por palabra clave: comentar PRECIO y recibir el catálogo por DM.","Fijar un comentario propio con precio cuando el texto no lo traiga."]},
+{n:"Marca",t:"Humanizar la marca",i:"La confianza nace de ver que detrás hay un equipo, inventario propio y prendas que Natikas confecciona. No es una tienda que compra y revende.",l:["Producción propia: diseño, corte, confección y acabados.","Llegada de mercancía: desempaque, revisión y conteo.","Organización del inventario: cómo se clasifica, etiqueta y acomoda.","Distribución: empaque, despachos a otras ciudades y pedidos mayoristas.","Un día trabajando en Natikas y el equipo con nombre y cara.","Historia de marca: 5 años, cómo empezó y hasta dónde ha llegado."],note:"La tienda física aparece como escenario y prueba de que la marca existe, pero sin invitar a visitarla ni mostrar la dirección. Por seguridad, la venta se sigue llevando al catálogo, al DM y a los envíos."},
+{n:"Zona de tips",t:"Enseñar el armario cápsula",i:"La bio promete un armario inteligente, pero esa promesa solo se cumple si se enseña cómo lograrlo. Por eso se crea una sección fija: la Zona de tips, con una cara de la marca hablando a cámara.",tips:[["Cómo vestir cada prenda","Para qué sirve, en qué ocasión se usa y por qué funciona."],["Una prenda, varios looks","Combinar una pieza de 3 a 5 formas."],["Armario cápsula","Qué prendas base tener y cómo combinarlas entre sí."],["Verse más ordenada","Proporciones, colores que combinan y accesorios justos."],["Aprovechar lo que compraste","Nuevas formas de usar prendas de Natikas."],["Según la ocasión","Oficina, cita, fiesta, viaje."]],note:"Duración libre (30 a 60 segundos) y portada reconocible con el nombre Zona de tips. Es contenido orgánico: el objetivo son guardados y compartidos."},
+{n:"Pauta",t:"Corta, con precio y por público",i:"La pauta usa contenido distinto al orgánico, pensado para que en 3 segundos se entienda que es una tienda de ropa.",note:"Regla fija: el precio se muestra entre el segundo 1 y el 5 del video. Así se mantiene la atención de quien sí está interesada y se filtra a quien solo iba a preguntar el precio.",l:["Máximo 20 segundos, con la prenda en pantalla desde el primer segundo.","Precio visible entre el segundo 1 y el 5, siempre.","Catálogo conectado a Instagram para comprar sin preguntar.","Grabado en la tienda o con fondo de marca, nunca en formato influencer en casa.","Lanzamientos de colección en lugar de descuentos: Recién llegado, Nueva colección, Edición limitada, Sé la primera en tenerlo.","La urgencia viene de la novedad y de las pocas unidades, nunca de bajar el precio.","Campañas separadas para detal y mayorista (ver más abajo)."]}];
+let cur=0;
+const tabs=$('tabs');
+tabs.innerHTML=pil.map((p,k)=>`<button type="button" role="tab" id="t${k}" aria-selected="${k===0}">${k+1}. ${p.n}</button>`).join('');
+const show=k=>{cur=k;const p=pil[k];
+[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===k));
+const body=p.tips?`<div class="tips">${p.tips.map(t=>`<div class="tip"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div>`:`<ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('pane').innerHTML=`<div class="pane"><div><div class="num">${k+1}</div><h3 style="font-size:28px;margin:8px 0 12px">${p.t}</h3><p>${p.i}</p>${p.note?`<p class="note">${p.note}</p>`:''}</div><div>${body}</div></div>`;};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1));});
+tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=(cur+(e.key==='ArrowRight'?1:3))%4;show(k);$('t'+k).focus();}});
+show(0);
+
+const week=[
+["Lunes","Zona de tips","Una prenda, 3 looks, o cómo armar tu armario cápsula","30–60 s","s1"],
+["Martes","Pauta detal","Novedad con precio en pantalla y transición entre outfits","10–20 s","s3"],
+["Miércoles","Marca","Detrás de cámaras: llegada de mercancía, organización del inventario o confección","20–30 s","s2"],
+["Jueves","Humor","Humor femenino conectado con la prenda: \"Yo diciendo que no voy a comprar más ropa\"","15–30 s","s1"],
+["Viernes","Pauta mayorista","Volumen y despachos: \"Vende ropa en tu ciudad\" con precio por docena","15–20 s","s2"],
+["Sábado","Marca","Distribución: empaque y despacho de pedidos, o testimonio de una clienta","15–30 s","s3"]];
+const days=$('days');
+days.innerHTML=week.map((d,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===0}"><b>${d[0]}</b><span>${d[1]}</span></button>`).join('');
+const day=k=>{const d=week[k];[...days.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+$('day').innerHTML=`<div class="mini"><div class="scr ${d[4]}"><div></div><div><span class="tag">${d[1]}</span><b>${d[0]}</b></div></div></div><div><h3 style="margin-bottom:10px">${d[2]}</h3><span class="dur">${d[3]}</span><span class="dur">${d[1]}</span></div>`;};
+days.addEventListener('click',e=>{const b=e.target.closest('button');if(b)day(+b.dataset.k);});
+day(0);
+
+const bank=[["Lo que pidió vs. lo que se llevó","Una clienta, grabado en el probador."],["Outfit de fin de año","Arma tu look de Navidad o Año Nuevo con menos de cierto valor."],["De la tela a la prenda","El proceso de confección de una pieza Natikas."],["Cómo empezar a vender ropa","Para atraer a nuevas mayoristas."],["Errores al vestir para una fiesta","Y cómo corregirlos."],["Conoce al equipo","Una persona por semana."],["Respuesta en video","A un comentario de la semana, por ejemplo: ¿viene con el short?"]];
+$('bank').innerHTML=bank.map(b=>`<div class="tip"><h3>${b[0]}</h3><p>${b[1]}</p></div>`).join('');
+
+const aud={det:[["Quién compra","Mujer que compra para ella"],["Qué le importa","Cómo se ve, cómo combinarlo, precio por prenda"],["Mensaje","\"Este outfit por $X\", \"Ideal para diciembre\""],["Formato","Prenda puesta, transiciones, outfit completo"],["Destino","@natikasboutique y catálogo de detal"],["Segmentación","Barranquilla y ciudades con envío"]],
+may:[["Quién compra","Emprendedora que revende"],["Qué le importa","Margen, precio por docena o volumen, rotación, envíos"],["Mensaje","\"Compra desde X unidades\", \"Gana hasta X% revendiendo\""],["Formato","Volumen de mercancía, cajas, despachos, testimonios de revendedoras"],["Destino","@nk_mayorista y WhatsApp mayorista"],["Segmentación","Intereses de emprendimiento y negocio, todo el país"]]};
+const seg=document.querySelector('.seg');
+const rows=k=>{[...seg.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('rows').innerHTML=aud[k].map(r=>`<div class="row"><span>${r[0]}</span><div>${r[1]}</div></div>`).join('');};
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)rows(b.dataset.k);});
+rows('det');
+
+const steps=["Asignar responsable de comentarios y mensajes y crear respuestas rápidas.","Definir la cara de la marca para la Zona de tips.","Preparar en la tienda o bodega un rincón de grabación con buena luz, sin datos de ubicación a la vista.","Conectar el catálogo con precios a Instagram.","Grabar la primera semana de la parrilla.","Revisar resultados a las 4 semanas y ajustar."];
+let done=[];try{done=JSON.parse(localStorage.getItem('nk-pasos')||'[]')}catch(e){}
+$('check').innerHTML=steps.map((s,k)=>`<li><label><input type="checkbox" id="p${k}" ${done.includes(k)?'checked':''}><span>${s}</span></label></li>`).join('');
+$('check').addEventListener('change',()=>{const d=steps.map((s,k)=>$('p'+k).checked?k:-1).filter(k=>k>=0);try{localStorage.setItem('nk-pasos',JSON.stringify(d))}catch(e){}});
+
+const mt=[["Atención","Tiempo de respuesta y % de preguntas de precio respondidas"],["Marca","Comentarios, mensajes y seguidores nuevos en detrás de cámaras"],["Zona de tips","Guardados y compartidos de la serie"],["Pauta","Costo por mensaje y ventas, detal y mayorista por separado"]];
+const ads=[
+["Muchos anuncios no muestran el precio","Varios dicen \"Escríbenos para conocer precios\" (Body Zoé, Set Polo, conjuntos). Solo algunos lo traen, como el Body Dalias ($76.990) o el Set Vetunia ($129.990).","Precio en pantalla entre el segundo 1 y el 5, y también en el texto."],
+["Detal y mayorista en el mismo anuncio","Casi todos los anuncios de detal cierran con \"Disponible al por mayor y al detal\".","Un anuncio, un público: el de detal habla de looks; el mayorista, de negocio."],
+["Un anuncio mayorista con fecha vencida","Sigue activo uno que anuncia una promo especial del 28 al 30 de septiembre.","Apagarlo o actualizarlo. Una fecha vieja resta confianza."],
+["Anuncios que invitan a ir a la tienda","Varios llevan la dirección y \"Visítanos\".","Quitar la dirección de la pauta y llevar todo a WhatsApp y envíos, como acordamos por seguridad."],
+["Publicaciones orgánicas impulsadas","Se promocionaron reels de humor, outfit inspo y un video de tips de 56 segundos; varios marcan menos de 100 impresiones.","Dejar ese contenido como orgánico y pautar solo videos hechos para pauta, de máximo 20 segundos."],
+["Destinos mezclados","Unos anuncios llevan al perfil de Instagram y otros a WhatsApp.","Ventas: siempre a WhatsApp o catálogo. Perfil: solo si la campaña es para ganar seguidores."],
+["Textos largos","Muchos párrafos y emojis antes de llegar al precio o a la acción.","Texto corto: nombre de la prenda, precio, envío y botón."]];
+$('ads').innerHTML=ads.map(a=>`<details class="iss"><summary>${a[0]}</summary><div><p><strong>Qué se ve:</strong> ${a[1]}</p><p style="margin:0"><strong>Ajuste:</strong> ${a[2]}</p></div></details>`).join('');
+const opps=[["Meme y Geovana","El link de la bio ya tiene \"Compra con Meme\" y \"Compra con Geovana\". Ellas pueden ser las caras de la marca en la Zona de tips y en detrás de cámaras."],["Embajadoras y colaboraciones","Ya existen como historias destacadas. Su contenido puede reutilizarse en el feed y en la pauta, con su permiso."],["Testimonios reales","La historia destacada de testimonios puede convertirse en reels cortos con mensajes reales de clientas."],["Grupo exclusivo","Sirve para anunciar primero cada colección nueva: refuerza la idea de lanzamiento sin hablar de descuentos."],["Nuevas destacadas","Sumar \"Cómo comprar\", \"Zona de tips\" y \"Detrás de cámaras\" a las historias destacadas que ya existen."],["Publicaciones fijadas","Fijar tres: cómo comprar, armario cápsula y mayorista. Es lo primero que ve quien llega al perfil."],["Precio también en el texto","En el orgánico, poner el precio o la referencia en el texto o en un comentario fijado, para no depender de que alguien responda."]];
+$('opps').innerHTML=opps.map(o=>`<div class="tip"><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join('');
+$('keep').innerHTML=["Los colores, la paleta y la estética sobria.","El contenido orgánico que ya funciona, humor incluido.","La identidad visual, el logo y la firma \"Tu estilo, tu esencia\".","Los nombres de las prendas y la forma de vender por WhatsApp."].map(x=>`<li>${x}</li>`).join('');
+const ph=[["Mes 1","Responder comentarios y mensajes, y ajustar la pauta: precio del segundo 1 al 5, detal y mayorista separados."],["Mes 2","Sumar detrás de cámaras: producción, mercancía, inventario y despachos."],["Mes 3","Lanzar la Zona de tips con Meme o Geovana como caras de la marca."]];
+$('phases').innerHTML=ph.map(p=>`<div style="border-top:1px solid rgba(255,255,255,.3);padding:12px 0"><b style="font-family:'Bodoni Moda',serif;font-size:20px">${p[0]}</b><p style="margin:4px 0 0;color:#f0dcd9">${p[1]}</p></div>`).join('');
+$('mt').innerHTML=mt.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
