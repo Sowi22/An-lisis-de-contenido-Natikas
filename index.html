@@ -137,6 +137,23 @@ nav a[aria-current=true]{background:var(--wine);color:#fff}
 .js .ic.rv .fix{transition:background-color .6s .5s}
 .js .num.rv{transform:translateX(-24px)}
 }
+.hk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start;margin-top:22px}
+.rules{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rules b{display:block;color:var(--wine)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:10px}
+.st{aspect-ratio:9/13;border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(165deg,#651d32,#3d1420);position:relative;overflow:hidden}
+.st:nth-child(3n+2){background:linear-gradient(165deg,#64483a,#3d302e)}
+.st:nth-child(3n){background:linear-gradient(165deg,#ada39a,#64483a)}
+.st::before{content:"";position:absolute;left:12px;right:12px;top:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.45)}
+.st small{font-size:12px;opacity:.85;margin-top:6px}
+.st p{font-family:"DM Serif Display",Georgia,serif;font-size:19px;line-height:1.15;margin:auto 0}
+@media(max-width:860px){.hk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stories{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.st{flex:0 0 62%;scroll-snap-align:start}}
 footer{background:#3d302e;color:#f6f5f6;font-size:14px}
 @media(max-width:860px){.cover-top,.grid2,.pane{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.bar div{font-size:13px;padding:0 8px}.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ph{border-radius:22px;padding:5px}.scr{border-radius:18px;padding:10px 8px}.scr small,.scr .top{display:none}.price{font-size:12px;right:6px}.hang i{height:44px}.box i{height:30px}.ph:nth-child(2){transform:none}.dayc{grid-template-columns:minmax(0,1fr)}.mini{display:none}.row{grid-template-columns:minmax(0,1fr);gap:2px}.pane .num{font-size:52px}}
@@ -145,7 +162,7 @@ footer{background:#3d302e;color:#f6f5f6;font-size:14px}
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
-<nav aria-label="Secciones"><div class="in"><span class="brand">NATIKAS</span><a href="#diagnostico">Diagnóstico</a><a href="#pilares">Pilares</a><a href="#semana">Semana tipo</a><a href="#pauta">Pauta</a><a href="#anuncios">Anuncios activos</a><a href="#extra">Oportunidades</a><a href="#pasos">Próximos pasos</a><a href="#esencia">Lo que no cambia</a></div></nav>
+<nav aria-label="Secciones"><div class="in"><span class="brand">NATIKAS</span><a href="#diagnostico">Diagnóstico</a><a href="#pilares">Pilares</a><a href="#semana">Semana tipo</a><a href="#hooks">Hooks</a><a href="#pauta">Pauta</a><a href="#anuncios">Anuncios activos</a><a href="#extra">Oportunidades</a><a href="#pasos">Próximos pasos</a><a href="#esencia">Lo que no cambia</a></div></nav>
 
 <header class="band cover">
 <div class="in">
@@ -201,6 +218,28 @@ footer{background:#3d302e;color:#f6f5f6;font-size:14px}
 <div class="card dayc" id="day"></div>
 <h3 style="margin-top:32px">Banco de ideas extra</h3>
 <div class="tips" id="bank"></div>
+</div>
+</section>
+
+<section class="band sand" id="hooks">
+<div class="in">
+<h2>Hooks para las historias: la primera frase decide si se quedan</h2>
+<p class="lead" style="margin-top:12px">La portada de una secuencia de historias es la primera impresión. No busca explicarlo todo, sino despertar curiosidad: que la persona piense "¿qué va a mostrar ahora?" y siga tocando.</p>
+<div class="hk">
+<ul class="rules">
+<li><b>Curiosidad, no explicación</b>La frase abre una pregunta; la respuesta llega en las historias siguientes.</li>
+<li><b>Frase más imagen llamativa</b>El hook siempre va con una foto o un video que sorprenda: la prenda en un detalle, la tela, las cajas de mercancía, un antes y después.</li>
+<li><b>Adaptado a Natikas</b>Los hooks se ajustan al tono elegante de la marca: cercanos y con intriga, sin dramatismo.</li>
+<li><b>Conectado a un pilar</b>Cada hook abre un detrás de cámaras, un tip del armario cápsula, una colección nueva o una respuesta a clientas.</li>
+<li><b>También en los reels</b>La misma lógica sirve para el texto en pantalla del primer segundo de un reel orgánico.</li>
+<li><b>Medir y repetir</b>En las estadísticas de historias, revisar cuántas personas pasan a la siguiente y cuántas salen. Los hooks que retienen se reutilizan con otras prendas.</li>
+</ul>
+<div>
+<div class="chips" id="chips" role="group" aria-label="Tipo de hook"></div>
+<div class="stories" id="stories"></div>
+<p style="color:var(--mute);font-size:14px;margin-top:10px">Ejemplos escritos para Natikas; se ajustan a cada prenda y momento.</p>
+</div>
+</div>
 </div>
 </section>
 
@@ -342,7 +381,26 @@ $('keep').innerHTML=["Los colores, la paleta y la estética sobria.","El conteni
 const ph=[["Mes 1","Responder comentarios y mensajes, y ajustar la pauta: precio del segundo 1 al 5, detal y mayorista separados."],["Mes 2","Sumar detrás de cámaras: producción, mercancía, inventario y despachos."]];
 $('phases').innerHTML=ph.map(p=>`<div style="border-top:1px solid rgba(255,255,255,.3);padding:12px 0"><b style="font-family:'DM Serif Display',serif;font-size:20px">${p[0]}</b><p style="margin:4px 0 0;color:#efe6e3">${p[1]}</p></div>`).join('')+`<div style="border-top:1px solid rgba(255,255,255,.3);padding:12px 0"><b style="font-family:'DM Serif Display',serif;font-size:20px">Siempre</b><p style="margin:4px 0 0;color:#efe6e3">La Zona de tips es una sección fija: recomendaciones de cómo vestir y armar el armario cápsula, de forma constante.</p></div>`;
 $('mt').innerHTML=mt.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
-const sel='section h2,section .lead,header h1,header .lead,.pills,.phones>div,.card,.ic,.tip,.days button,.row,.check li,.mt div,.iss,.tl,.why .tip,#esencia h3,#phases>div,#keep li,.tabs,.seg';
+const hooks=[
+["Cercanía","Detrás de cámaras",["Nunca les habíamos mostrado cómo nace una prenda Natikas.","Esto pasa todos los días antes de que llegue tu pedido.","Hoy les abrimos la puerta de nuestro taller."]],
+["Frase incompleta","Colección nueva",["Abrimos la caja de la colección nueva y…","Todo empezó con un rollo de tela vino tinto.","Faltaban dos horas para el lanzamiento cuando…"]],
+["Contradicción","Zona de tips",["Menos ropa, más outfits.","La prenda más sencilla es la que más looks te da.","No necesitas un clóset más grande, necesitas este truco."]],
+["Reto directo","Zona de tips",["Si tienes el clóset lleno y nada que ponerte, esto es para ti.","Este color no es para todas. ¿Te atreves?","Guarda esta historia antes de tu próxima compra."]],
+["Número concreto","Zona de tips",["1 body, 5 outfits.","3 prendas base que arman toda tu semana.","Así se ve una sola falda en 4 ocasiones distintas."]],
+["Secreto","Detrás de cámaras",["Lo que pasa en Natikas antes de que tu pedido salga.","El detalle que revisamos en cada prenda y casi nadie nota.","El truco de nuestras asesoras para combinar el vino tinto."]],
+["Advertencia","Zona de tips",["Antes de comprar tu outfit de fin de año, mira esto.","No combines el blanco así.","El error más común al vestir para una fiesta."]],
+["Pregunta","Zona de tips",["¿Y si no necesitas más ropa, sino combinarla mejor?","¿Cuántas veces has usado tu prenda favorita este mes?","¿Sabes qué prendas forman un armario cápsula?"]],
+["Giro inesperado","Colección nueva",["Parece un body básico. Mira lo que pasa después.","Todos la vieron en negro. Esperen a verla en café.","La pedimos para una sola clienta y terminó en colección."]],
+["Emoción","Colección nueva",["Así se sintió abrir la colección nueva.","Esta prenda terminada nos dejó sin palabras.","El momento favorito de nuestra semana."]]];
+const cats=["Todos",...hooks.map(h=>h[0])];
+const chips=$('chips');
+chips.innerHTML=cats.map((c,k)=>`<button type="button" data-c="${c}" aria-pressed="${k===0}">${c}</button>`).join('');
+const paint=c=>{[...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+const list=hooks.filter(h=>c==='Todos'||h[0]===c).flatMap(h=>h[2].map(t=>[t,h[0],h[1]]));
+$('stories').innerHTML=(c==='Todos'?list.filter((x,i)=>i%3===0):list).map(x=>`<div class="st"><small>${x[1]}</small><p>${x[0]}</p><small>${x[2]}</small></div>`).join('');};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)paint(b.dataset.c);});
+paint('Todos');
+const sel='section h2,section .lead,header h1,header .lead,.pills,.phones>div,.card,.ic,.tip,.days button,.row,.check li,.mt div,.iss,.tl,.why .tip,#esencia h3,#phases>div,#keep li,.tabs,.seg,.rules li,.chips';
 const els=[...document.querySelectorAll(sel)];
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}},{rootMargin:'0px 0px -8% 0px',threshold:.12}):null;
 if(io){
